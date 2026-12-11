@@ -16,6 +16,8 @@ local Creator = require("../../modules/Creator")
 local New = Creator.New
 local Tween = Creator.Tween
 
+local Filesystem = require("../../modules/Filesystem")
+
 --local UIComponents = require("../Components/UI.lua")
 local CreateLabel = require("../ui/Label").New
 local CreateButton = require("../ui/Button").New
@@ -123,18 +125,8 @@ return function(Config)
 	end
 
 	if not RunService:IsStudio() and Window.Folder and writefile then
-		if not isfolder("WindUI/" .. Window.Folder) then
-			makefolder("WindUI/" .. Window.Folder)
-		end
-		if not isfolder("WindUI/" .. Window.Folder .. "/assets") then
-			makefolder("WindUI/" .. Window.Folder .. "/assets")
-		end
-		if not isfolder(Window.Folder) then
-			makefolder(Window.Folder)
-		end
-		if not isfolder(Window.Folder .. "/assets") then
-			makefolder(Window.Folder .. "/assets")
-		end
+		Filesystem.CreateFolder("WindUI/" .. Window.Folder .. "/assets")
+		Filesystem.CreateFolder(Window.Folder .. "/assets")
 	end
 
 	local UICorner = New("UICorner", {

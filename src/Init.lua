@@ -2,6 +2,7 @@ local WindUI = {
 	Window = nil,
 	Theme = nil,
 	Creator = require("./modules/Creator"),
+	Filesystem = require("./modules/Filesystem"),
 	LocalizationModule = require("./modules/Localization"),
 	NotificationModule = require("./components/Notification"),
 	Themes = nil,
@@ -306,13 +307,11 @@ function WindUI:CreateWindow(Config)
 	local CreateWindow = require("./components/window/Init")
 
 	if not RunService:IsStudio() and writefile then
-		if not isfolder("WindUI") then
-			makefolder("WindUI")
-		end
+		WindUI.Filesystem.CreateFolder("WindUI")
 		if Config.Folder then
-			makefolder(Config.Folder)
+			WindUI.Filesystem.CreateFolder(Config.Folder)
 		else
-			makefolder(Config.Title)
+			WindUI.Filesystem.CreateFolder(Config.Title)
 		end
 	end
 
